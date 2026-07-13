@@ -1,0 +1,35 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+*.local
+
+# Python / Flask
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.flaskenv
+.pytest_cache/
+
+# Local data and secrets
+*.sqlite3
+*.sqlite
+*.db
+.env
+.env.*
+!.env.example
+
+# Redis and Celery
+dump.rdb
+appendonly.aof
+celerybeat-schedule*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
