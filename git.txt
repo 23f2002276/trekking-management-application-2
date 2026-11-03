@@ -1,0 +1,21 @@
+Milestones for Trekking Management Application – V2
+Modern Application Development II
+Project: Trekking Management Application V2 (MAD-II)
+
+The project is divided into 0th milestone, Core Requirements (8 Milestones), and Recommended Functionalities & Optional Enhancements (2 Milestones).
+All core milestones can be completed in any order.
+Recommended and optional enhancements should only be started after the core milestones are done.
+Each milestone includes a Git commit message. When completed, use a unique commit message and push your updates to GitHub.
+
+Milestone 0: GitHub Repository Setup (Mandatory) Deadline:14/07/2026
+✅ Expected Time: 1 day
+📊 Completion Progress: 5%
+
+Create a private GitHub repository.
+Add README.md with a short project description.
+Add .gitignore for Python, Flask, Vue, SQLite, Redis cache files. (not compulsory).
+Commit and push initial setup to the repository.
+Refer to the git tracker document to add MADII-cs2006 as your collaborator, so that we can track your project. ( Requests will be accepted after term starts.)
+Github Adding Collaborator Video: Adding Github Collaborator using VSCode and WSL
+This milestone needs to be completed by 14th July 2026.
+Git Commit Message: Milestone-0 TMA-V2 Setup
