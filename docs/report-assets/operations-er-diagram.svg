@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+
+<svg width="2572pt" height="1900pt"
+ viewBox="0.00 0.00 2572.00 1900.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(2.08333 2.08333) rotate(0) translate(28.8 883.42)">
+<title>Schema</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-883.42 1205.55,-883.42 1205.55,28.8 -28.8,28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="588.38" y="-831.62" font-family="DejaVu Sans" font-size="20.00">Trekly: notifications, exports, and email jobs</text>
+
+<g id="node1" class="node">
+<title>users</title>
+<polygon fill="#153f32" stroke="none" points="0,-536 0,-569.5 226.25,-569.5 226.25,-536 0,-536"/>
+<text xml:space="preserve" text-anchor="start" x="18.62" y="-548.3" font-family="DejaVu Sans" font-weight="bold" font-size="16.00" fill="white">users (shared entity)</text>
+<polygon fill="#eaf1ec" stroke="none" points="0,-507.75 0,-536 35.75,-536 35.75,-507.75 0,-507.75"/>
+<text xml:space="preserve" text-anchor="start" x="7" y="-517.75" font-family="DejaVu Sans" font-size="12.00">Key</text>
+<polygon fill="#eaf1ec" stroke="none" points="35.75,-507.75 35.75,-536 95.5,-536 95.5,-507.75 35.75,-507.75"/>
+<text xml:space="preserve" text-anchor="start" x="42.75" y="-517.75" font-family="DejaVu Sans" font-size="12.00">Column</text>
+<polygon fill="#eaf1ec" stroke="none" points="95.5,-507.75 95.5,-536 162,-536 162,-507.75 95.5,-507.75"/>
+<text xml:space="preserve" text-anchor="start" x="115.25" y="-517.75" font-family="DejaVu Sans" font-size="12.00">Type</text>
+<polygon fill="#eaf1ec" stroke="none" points="162,-507.75 162,-536 226.25,-536 226.25,-507.75 162,-507.75"/>
+<text xml:space="preserve" text-anchor="start" x="169" y="-517.75" font-family="DejaVu Sans" font-size="12.00">Optional</text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-489.5" font-family="DejaVu Sans" font-size="12.00">PK</text>
+<text xml:space="preserve" text-anchor="start" x="42.75" y="-489.5" font-family="DejaVu Sans" font-size="12.00">id</text>
+<text xml:space="preserve" text-anchor="start" x="102.5" y="-489.5" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="169" y="-489.5" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-461.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="42.75" y="-461.25" font-family="DejaVu Sans" font-size="12.00">name</text>
+<text xml:space="preserve" text-anchor="start" x="102.5" y="-461.25" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="169" y="-461.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-433" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="42.75" y="-433" font-family="DejaVu Sans" font-size="12.00">email</text>
+<text xml:space="preserve" text-anchor="start" x="102.5" y="-433" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="169" y="-433" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="7" y="-404.75" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="42.75" y="-404.75" font-family="DejaVu Sans" font-size="12.00">role</text>
+<text xml:space="preserve" text-anchor="start" x="102.5" y="-404.75" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="169" y="-404.75" font-family="DejaVu Sans" font-size="12.00"> </text>
+</g>
+
+<g id="node2" class="node">
+<title>notifications</title>
+<polygon fill="#153f32" stroke="none" points="441.5,-789.12 441.5,-822.62 685.75,-822.62 685.75,-789.12 441.5,-789.12"/>
+<text xml:space="preserve" text-anchor="start" x="507.38" y="-801.42" font-family="DejaVu Sans" font-weight="bold" font-size="16.00" fill="white">notifications</text>
+<polygon fill="#eaf1ec" stroke="none" points="441.5,-760.88 441.5,-789.12 477.25,-789.12 477.25,-760.88 441.5,-760.88"/>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-770.88" font-family="DejaVu Sans" font-size="12.00">Key</text>
+<polygon fill="#eaf1ec" stroke="none" points="477.25,-760.88 477.25,-789.12 555,-789.12 555,-760.88 477.25,-760.88"/>
+<text xml:space="preserve" text-anchor="start" x="493.25" y="-770.88" font-family="DejaVu Sans" font-size="12.00">Column</text>
+<polygon fill="#eaf1ec" stroke="none" points="555,-760.88 555,-789.12 621.5,-789.12 621.5,-760.88 555,-760.88"/>
+<text xml:space="preserve" text-anchor="start" x="574.75" y="-770.88" font-family="DejaVu Sans" font-size="12.00">Type</text>
+<polygon fill="#eaf1ec" stroke="none" points="621.5,-760.88 621.5,-789.12 685.75,-789.12 685.75,-760.88 621.5,-760.88"/>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-770.88" font-family="DejaVu Sans" font-size="12.00">Optional</text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-742.62" font-family="DejaVu Sans" font-size="12.00">PK</text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-742.62" font-family="DejaVu Sans" font-size="12.00">id</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-742.62" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-742.62" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-714.38" font-family="DejaVu Sans" font-size="12.00">FK</text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-714.38" font-family="DejaVu Sans" font-size="12.00">user_id</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-714.38" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-714.38" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-686.12" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-686.12" font-family="DejaVu Sans" font-size="12.00">message</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-686.12" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-686.12" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-657.88" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-657.88" font-family="DejaVu Sans" font-size="12.00">is_read</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-657.88" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-657.88" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-629.62" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-629.62" font-family="DejaVu Sans" font-size="12.00">created_at</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-629.62" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-629.62" font-family="DejaVu Sans" font-size="12.00"> </text>
+</g>
+
+<g id="edge1" class="edge">
+<title>users:e&#45;&gt;notifications:w</title>
+<path fill="none" stroke="#527466" d="M228.66,-484.81C248.85,-507.32 390.24,-664.96 430.15,-709.46"/>
+<polygon fill="#527466" stroke="#527466" points="223.81,-485.39 229.76,-480.05 230.83,-481.24 224.87,-486.58 223.81,-485.39"/>
+<polyline fill="none" stroke="#527466" points="226.25,-482.12 228.92,-485.1"/>
+<polygon fill="#527466" stroke="#527466" points="435.05,-714.92 437.71,-723.28 437.95,-718.15 440.17,-720.63 440.17,-720.63 440.17,-720.63 437.95,-718.15 443.07,-718.47 435.05,-714.92"/>
+<ellipse fill="none" stroke="#527466" cx="431.77" cy="-711.26" rx="3.2" ry="3.2"/>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-685.5" font-family="DejaVu Sans" font-size="10.00" fill="#244737">receives</text>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-672.75" font-family="DejaVu Sans" font-size="10.00" fill="#244737">1 user / 0..* notifications</text>
+</g>
+
+<g id="node3" class="node">
+<title>exports</title>
+<polygon fill="#153f32" stroke="none" points="441.5,-550.12 441.5,-583.62 685.75,-583.62 685.75,-550.12 441.5,-550.12"/>
+<text xml:space="preserve" text-anchor="start" x="529.12" y="-562.42" font-family="DejaVu Sans" font-weight="bold" font-size="16.00" fill="white">exports</text>
+<polygon fill="#eaf1ec" stroke="none" points="441.5,-521.88 441.5,-550.12 477.25,-550.12 477.25,-521.88 441.5,-521.88"/>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-531.88" font-family="DejaVu Sans" font-size="12.00">Key</text>
+<polygon fill="#eaf1ec" stroke="none" points="477.25,-521.88 477.25,-550.12 555,-550.12 555,-521.88 477.25,-521.88"/>
+<text xml:space="preserve" text-anchor="start" x="493.25" y="-531.88" font-family="DejaVu Sans" font-size="12.00">Column</text>
+<polygon fill="#eaf1ec" stroke="none" points="555,-521.88 555,-550.12 621.5,-550.12 621.5,-521.88 555,-521.88"/>
+<text xml:space="preserve" text-anchor="start" x="574.75" y="-531.88" font-family="DejaVu Sans" font-size="12.00">Type</text>
+<polygon fill="#eaf1ec" stroke="none" points="621.5,-521.88 621.5,-550.12 685.75,-550.12 685.75,-521.88 621.5,-521.88"/>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-531.88" font-family="DejaVu Sans" font-size="12.00">Optional</text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-503.62" font-family="DejaVu Sans" font-size="12.00">PK</text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-503.62" font-family="DejaVu Sans" font-size="12.00">id</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-503.62" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-503.62" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-475.38" font-family="DejaVu Sans" font-size="12.00">FK</text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-475.38" font-family="DejaVu Sans" font-size="12.00">user_id</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-475.38" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-475.38" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-447.12" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-447.12" font-family="DejaVu Sans" font-size="12.00">status</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-447.12" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-447.12" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-418.88" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-418.88" font-family="DejaVu Sans" font-size="12.00">error</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-418.88" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-418.88" font-family="DejaVu Sans" font-size="12.00">nullable</text>
+<text xml:space="preserve" text-anchor="start" x="448.5" y="-390.62" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="484.25" y="-390.62" font-family="DejaVu Sans" font-size="12.00">created_at</text>
+<text xml:space="preserve" text-anchor="start" x="562" y="-390.62" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="628.5" y="-390.62" font-family="DejaVu Sans" font-size="12.00"> </text>
+</g>
+
+<g id="edge2" class="edge">
+<title>users:e&#45;&gt;exports:w</title>
+<path fill="none" stroke="#527466" d="M229.97,-482.12C253.32,-482.12 380.11,-482.12 424.92,-482.12"/>
+<polygon fill="#527466" stroke="#527466" points="227.05,-486.13 227.05,-478.13 228.65,-478.13 228.65,-486.13 227.05,-486.13"/>
+<polyline fill="none" stroke="#527466" points="226.25,-482.12 230.25,-482.13"/>
+<polygon fill="#527466" stroke="#527466" points="432.28,-482.13 440.28,-485.73 436.62,-482.13 439.95,-482.13 439.95,-482.13 439.95,-482.13 436.62,-482.13 440.28,-478.53 432.28,-482.13"/>
+<ellipse fill="none" stroke="#527466" cx="427.36" cy="-482.13" rx="3.2" ry="3.2"/>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-498.12" font-family="DejaVu Sans" font-size="10.00" fill="#244737">owns CSV exports</text>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-485.38" font-family="DejaVu Sans" font-size="10.00" fill="#244737">1 user / 0..* exports</text>
+</g>
+
+<g id="node4" class="node">
+<title>email_batches</title>
+<polygon fill="#153f32" stroke="none" points="433.25,-310.75 433.25,-344.25 694,-344.25 694,-310.75 433.25,-310.75"/>
+<text xml:space="preserve" text-anchor="start" x="500.25" y="-323.05" font-family="DejaVu Sans" font-weight="bold" font-size="16.00" fill="white">email_batches</text>
+<polygon fill="#eaf1ec" stroke="none" points="433.25,-282.5 433.25,-310.75 469,-310.75 469,-282.5 433.25,-282.5"/>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-292.5" font-family="DejaVu Sans" font-size="12.00">Key</text>
+<polygon fill="#eaf1ec" stroke="none" points="469,-282.5 469,-310.75 563.25,-310.75 563.25,-282.5 469,-282.5"/>
+<text xml:space="preserve" text-anchor="start" x="493.25" y="-292.5" font-family="DejaVu Sans" font-size="12.00">Column</text>
+<polygon fill="#eaf1ec" stroke="none" points="563.25,-282.5 563.25,-310.75 629.75,-310.75 629.75,-282.5 563.25,-282.5"/>
+<text xml:space="preserve" text-anchor="start" x="583" y="-292.5" font-family="DejaVu Sans" font-size="12.00">Type</text>
+<polygon fill="#eaf1ec" stroke="none" points="629.75,-282.5 629.75,-310.75 694,-310.75 694,-282.5 629.75,-282.5"/>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-292.5" font-family="DejaVu Sans" font-size="12.00">Optional</text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-264.25" font-family="DejaVu Sans" font-size="12.00">PK</text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-264.25" font-family="DejaVu Sans" font-size="12.00">id</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-264.25" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-264.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-236" font-family="DejaVu Sans" font-size="12.00">FK</text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-236" font-family="DejaVu Sans" font-size="12.00">requested_by</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-236" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-236" font-family="DejaVu Sans" font-size="12.00">nullable</text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-207.75" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-207.75" font-family="DejaVu Sans" font-size="12.00">kind</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-207.75" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-207.75" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-179.5" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-179.5" font-family="DejaVu Sans" font-size="12.00">period</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-179.5" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-179.5" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-151.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-151.25" font-family="DejaVu Sans" font-size="12.00">source</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-151.25" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-151.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-123" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-123" font-family="DejaVu Sans" font-size="12.00">status</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-123" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-123" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-94.75" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-94.75" font-family="DejaVu Sans" font-size="12.00">sent_count</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-94.75" font-family="DejaVu Sans" font-size="12.00">INTEGER</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-94.75" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-66.5" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-66.5" font-family="DejaVu Sans" font-size="12.00">error</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-66.5" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-66.5" font-family="DejaVu Sans" font-size="12.00">nullable</text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-38.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-38.25" font-family="DejaVu Sans" font-size="12.00">created_at</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-38.25" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-38.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-10" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="476" y="-10" font-family="DejaVu Sans" font-size="12.00">finished_at</text>
+<text xml:space="preserve" text-anchor="start" x="570.25" y="-10" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="636.75" y="-10" font-family="DejaVu Sans" font-size="12.00">nullable</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>users:e&#45;&gt;email_batches:w</title>
+<path fill="none" stroke="#527466" d="M232.45,-472.85C262.18,-428.32 390.23,-236.56 424.68,-184.95"/>
+<ellipse fill="none" stroke="#527466" cx="228.3" cy="-479.05" rx="3.2" ry="3.2"/>
+<polygon fill="#527466" stroke="#527466" points="234.13,-477.53 227.48,-473.08 228.37,-471.75 235.02,-476.2 234.13,-477.53"/>
+<polyline fill="none" stroke="#527466" points="230.36,-475.97 232.58,-472.64"/>
+<polygon fill="#527466" stroke="#527466" points="428.62,-179.06 436.06,-174.4 431.03,-175.45 432.88,-172.68 432.88,-172.68 432.88,-172.68 431.03,-175.45 430.07,-170.4 428.62,-179.06"/>
+<ellipse fill="none" stroke="#527466" cx="425.89" cy="-183.15" rx="3.2" ry="3.2"/>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-438.82" font-family="DejaVu Sans" font-size="10.00" fill="#244737">requests email jobs</text>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-426.07" font-family="DejaVu Sans" font-size="10.00" fill="#244737">0..1 requester / 0..* batches</text>
+</g>
+
+<g id="node5" class="node">
+<title>deliveries</title>
+<polygon fill="#153f32" stroke="none" points="954.25,-197.75 954.25,-231.25 1176.75,-231.25 1176.75,-197.75 954.25,-197.75"/>
+<text xml:space="preserve" text-anchor="start" x="1022" y="-210.05" font-family="DejaVu Sans" font-weight="bold" font-size="16.00" fill="white">deliveries</text>
+<polygon fill="#eaf1ec" stroke="none" points="954.25,-169.5 954.25,-197.75 990,-197.75 990,-169.5 954.25,-169.5"/>
+<text xml:space="preserve" text-anchor="start" x="961.25" y="-179.5" font-family="DejaVu Sans" font-size="12.00">Key</text>
+<polygon fill="#eaf1ec" stroke="none" points="990,-169.5 990,-197.75 1067.75,-197.75 1067.75,-169.5 990,-169.5"/>
+<text xml:space="preserve" text-anchor="start" x="1006" y="-179.5" font-family="DejaVu Sans" font-size="12.00">Column</text>
+<polygon fill="#eaf1ec" stroke="none" points="1067.75,-169.5 1067.75,-197.75 1112.5,-197.75 1112.5,-169.5 1067.75,-169.5"/>
+<text xml:space="preserve" text-anchor="start" x="1076.62" y="-179.5" font-family="DejaVu Sans" font-size="12.00">Type</text>
+<polygon fill="#eaf1ec" stroke="none" points="1112.5,-169.5 1112.5,-197.75 1176.75,-197.75 1176.75,-169.5 1112.5,-169.5"/>
+<text xml:space="preserve" text-anchor="start" x="1119.5" y="-179.5" font-family="DejaVu Sans" font-size="12.00">Optional</text>
+<text xml:space="preserve" text-anchor="start" x="961.25" y="-151.25" font-family="DejaVu Sans" font-size="12.00">PK</text>
+<text xml:space="preserve" text-anchor="start" x="997" y="-151.25" font-family="DejaVu Sans" font-size="12.00">key</text>
+<text xml:space="preserve" text-anchor="start" x="1074.75" y="-151.25" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="1119.5" y="-151.25" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="961.25" y="-123" font-family="DejaVu Sans" font-size="12.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="997" y="-123" font-family="DejaVu Sans" font-size="12.00">created_at</text>
+<text xml:space="preserve" text-anchor="start" x="1074.75" y="-123" font-family="DejaVu Sans" font-size="12.00">TEXT</text>
+<text xml:space="preserve" text-anchor="start" x="1119.5" y="-123" font-family="DejaVu Sans" font-size="12.00"> </text>
+</g>
+
+<g id="edge4" class="edge">
+<title>email_batches:e&#45;&gt;deliveries:w</title>
+<path fill="none" stroke="#7f8a84" stroke-dasharray="5,2" d="M694,-172.12C694,-172.12 954.25,-172.12 954.25,-172.12"/>
+<text xml:space="preserve" text-anchor="middle" x="824.12" y="-188.12" font-family="DejaVu Sans" font-size="10.00" fill="#66716b">batch ID encoded in key</text>
+<text xml:space="preserve" text-anchor="middle" x="824.12" y="-175.38" font-family="DejaVu Sans" font-size="10.00" fill="#66716b">logical association; no SQL foreign key</text>
+</g>
+</g>
+</svg>

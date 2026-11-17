@@ -1,0 +1,1475 @@
+openapi: "3.0.3"
+info:
+  title: "Trekly: Trekking Management Application V2 API"
+  version: "1.0.0"
+  description: "Flask JSON API for Admin, Trek Staff, and Trekkers. Role user denotes a trekker. Fetch /api/auth/session before any mutation and use its CSRF token together with the Flask session cookie. Background jobs use Redis/Celery; email is captured only by Mailpit."
+servers:
+  -
+    url: "http://localhost:5000"
+    description: "Default Flask API port; the local launcher can select another available port."
+  -
+    url: "http://localhost:5173"
+    description: "Default Vite development server, with /api proxied to Flask."
+tags:
+  -
+    name: "Authentication"
+  -
+    name: "Accounts"
+  -
+    name: "Dashboard"
+  -
+    name: "Treks"
+  -
+    name: "Bookings"
+  -
+    name: "Notifications"
+  -
+    name: "Reports"
+  -
+    name: "Mailings"
+  -
+    name: "Exports"
+paths:
+  "/api/auth/session":
+    get:
+      tags:
+        - "Authentication"
+      summary: "Read session and obtain CSRF token"
+      operationId: "authentication_get_api_auth_session"
+      security: []
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  user:
+                    type: "object"
+                    properties:
+                      id:
+                        type: "integer"
+                        minimum: 0
+                      name:
+                        type: "string"
+                      email:
+                        type: "string"
+                        format: "email"
+                      contact:
+                        type: "string"
+                      role:
+                        type: "string"
+                        enum:
+                          - "admin"
+                          - "staff"
+                          - "user"
+                      status:
+                        type: "string"
+                        enum:
+                          - "Active"
+                          - "Inactive"
+                          - "Blacklisted"
+                    required:
+                      - "id"
+                      - "name"
+                      - "email"
+                      - "contact"
+                      - "role"
+                      - "status"
+                    nullable: true
+                  csrf:
+                    type: "string"
+                required:
+                  - "user"
+                  - "csrf"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/auth/register":
+    post:
+      tags:
+        - "Authentication"
+      summary: "Register a trekker account"
+      operationId: "authentication_post_api_auth_register"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      description: "Registration always creates role user. Obtain an anonymous session and CSRF token first."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/AccountCreate"
+      responses:
+        "201":
+          description: "Created."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Message"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/auth/login":
+    post:
+      tags:
+        - "Authentication"
+      summary: "Sign in and rotate the CSRF token"
+      operationId: "authentication_post_api_auth_login"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  user:
+                    type: "object"
+                    properties:
+                      id:
+                        type: "integer"
+                        minimum: 0
+                      name:
+                        type: "string"
+                      email:
+                        type: "string"
+                        format: "email"
+                      contact:
+                        type: "string"
+                      role:
+                        type: "string"
+                        enum:
+                          - "admin"
+                          - "staff"
+                          - "user"
+                      status:
+                        type: "string"
+                        enum:
+                          - "Active"
+                          - "Inactive"
+                          - "Blacklisted"
+                    required:
+                      - "id"
+                      - "name"
+                      - "email"
+                      - "contact"
+                      - "role"
+                      - "status"
+                    nullable: true
+                  csrf:
+                    type: "string"
+                required:
+                  - "user"
+                  - "csrf"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/auth/logout":
+    post:
+      tags:
+        - "Authentication"
+      summary: "Sign out and return a fresh CSRF token"
+      operationId: "authentication_post_api_auth_logout"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  csrf:
+                    type: "string"
+                required:
+                  - "csrf"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/profile":
+    patch:
+      tags:
+        - "Accounts"
+      summary: "Update the current account profile"
+      operationId: "accounts_patch_api_profile"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+        - "staff"
+        - "user"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  user:
+                    $ref: "#/components/schemas/User"
+                required:
+                  - "user"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/dashboard":
+    get:
+      tags:
+        - "Dashboard"
+      summary: "Read role-specific dashboard counts"
+      operationId: "dashboard_get_api_dashboard"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+        - "staff"
+        - "user"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  counts:
+                    type: "object"
+                    additionalProperties:
+                      type: "integer"
+                      minimum: 0
+                required:
+                  - "counts"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/notifications":
+    get:
+      tags:
+        - "Notifications"
+      summary: "List the current account notifications"
+      operationId: "notifications_get_api_notifications"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+        - "staff"
+        - "user"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  notifications:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Notification"
+                required:
+                  - "notifications"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/notifications/read":
+    patch:
+      tags:
+        - "Notifications"
+      summary: "Mark current account notifications as read"
+      operationId: "notifications_patch_api_notifications_read"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+        - "staff"
+        - "user"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Message"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/treks":
+    get:
+      tags:
+        - "Treks"
+      summary: "List treks visible to the current role"
+      operationId: "treks_get_api_treks"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+        - "staff"
+        - "user"
+      description: "Trekkers see upcoming Approved/Open treks. Staff see assigned non-archived treks. Admin sees all treks including archived records."
+      parameters:
+        -
+          name: "search"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+        -
+          name: "difficulty"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+            enum:
+              - "Easy"
+              - "Moderate"
+              - "Hard"
+        -
+          name: "location"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+        -
+          name: "duration"
+          in: "query"
+          required: false
+          schema:
+            type: "integer"
+            minimum: 1
+            maximum: 365
+          description: "Maximum duration in days."
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  treks:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Trek"
+                required:
+                  - "treks"
+        default:
+          $ref: "#/components/responses/Error"
+    post:
+      tags:
+        - "Treks"
+      summary: "Create a trek"
+      operationId: "treks_post_api_treks"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/TrekCreate"
+      responses:
+        "201":
+          description: "Created."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  trek:
+                    $ref: "#/components/schemas/Trek"
+                required:
+                  - "trek"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/treks/{trek_id}":
+    patch:
+      tags:
+        - "Treks"
+      summary: "Update trek details or assigned-staff availability"
+      operationId: "treks_patch_api_treks_trek_id"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+        - "staff"
+      parameters:
+        -
+          name: "trek_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/TrekUpdate"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  trek:
+                    $ref: "#/components/schemas/Trek"
+                required:
+                  - "trek"
+        default:
+          $ref: "#/components/responses/Error"
+    delete:
+      tags:
+        - "Treks"
+      summary: "Archive a trek and preserve booking history"
+      operationId: "treks_delete_api_treks_trek_id"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+      parameters:
+        -
+          name: "trek_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 1
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Message"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/treks/{trek_id}/participants":
+    get:
+      tags:
+        - "Treks"
+      summary: "List trek participants"
+      operationId: "treks_get_api_treks_trek_id_participants"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+        - "staff"
+      description: "Staff must be assigned to this trek."
+      parameters:
+        -
+          name: "trek_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 1
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  bookings:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Booking"
+                required:
+                  - "bookings"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/people":
+    get:
+      tags:
+        - "Accounts"
+      summary: "List staff or trekker accounts"
+      operationId: "accounts_get_api_people"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+      parameters:
+        -
+          name: "role"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+            enum:
+              - "staff"
+              - "user"
+            default: "user"
+        -
+          name: "search"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+          description: "Search names, emails, and contact numbers."
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  people:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/User"
+                required:
+                  - "people"
+        default:
+          $ref: "#/components/responses/Error"
+    post:
+      tags:
+        - "Accounts"
+      summary: "Create a staff account"
+      operationId: "accounts_post_api_people"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/AccountCreate"
+      responses:
+        "201":
+          description: "Created."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  user:
+                    $ref: "#/components/schemas/User"
+                required:
+                  - "user"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/people/{user_id}":
+    patch:
+      tags:
+        - "Accounts"
+      summary: "Update a non-admin account and revoke existing sessions"
+      operationId: "accounts_patch_api_people_user_id"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+      parameters:
+        -
+          name: "user_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/AccountUpdate"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  user:
+                    $ref: "#/components/schemas/User"
+                required:
+                  - "user"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/bookings":
+    get:
+      tags:
+        - "Bookings"
+      summary: "List all bookings for Admin or own bookings for a trekker"
+      operationId: "bookings_get_api_bookings"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+        - "user"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  bookings:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Booking"
+                required:
+                  - "bookings"
+        default:
+          $ref: "#/components/responses/Error"
+    post:
+      tags:
+        - "Bookings"
+      summary: "Reserve an available place on an upcoming Open trek"
+      operationId: "bookings_post_api_bookings"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "user"
+      description: "Requires active assigned staff, free capacity, and no existing non-cancelled booking for this trek."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                trek_id:
+                  type: "integer"
+                  minimum: 1
+              required:
+                - "trek_id"
+      responses:
+        "201":
+          description: "Created."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  booking:
+                    $ref: "#/components/schemas/Booking"
+                required:
+                  - "booking"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/bookings/{booking_id}/cancel":
+    patch:
+      tags:
+        - "Bookings"
+      summary: "Cancel an eligible booking"
+      operationId: "bookings_patch_api_bookings_booking_id_cancel"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+        - "staff"
+        - "user"
+      description: "Allowed for Admin, assigned staff, or its trekker owner. The trek must not be Started or Completed."
+      parameters:
+        -
+          name: "booking_id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            minimum: 1
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Message"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/reports/monthly":
+    get:
+      tags:
+        - "Reports"
+      summary: "Read selected-month statistics and report HTML"
+      operationId: "reports_get_api_reports_monthly"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+      parameters:
+        -
+          name: "month"
+          in: "query"
+          required: false
+          schema:
+            type: "string"
+            pattern: "^[0-9]{4}-[0-9]{2}$"
+          description: "YYYY-MM; defaults to the current month."
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  report:
+                    $ref: "#/components/schemas/MonthlyReport"
+                required:
+                  - "report"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/mailings":
+    get:
+      tags:
+        - "Mailings"
+      summary: "List recent email batches and Mailpit settings"
+      operationId: "mailings_get_api_mailings"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "admin"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  batches:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/EmailBatch"
+                  mailpit_url:
+                    type: "string"
+                    format: "uri"
+                  reminder_days:
+                    type: "integer"
+                    minimum: 0
+                  daily_time:
+                    type: "string"
+                    example: "08:00"
+                  timezone:
+                    type: "string"
+                    example: "Asia/Kolkata"
+                required:
+                  - "batches"
+                  - "mailpit_url"
+                  - "reminder_days"
+                  - "daily_time"
+                  - "timezone"
+        default:
+          $ref: "#/components/responses/Error"
+    post:
+      tags:
+        - "Mailings"
+      summary: "Queue daily trekker reminders or a monthly admin report"
+      operationId: "mailings_post_api_mailings"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "admin"
+      description: "Daily mail goes only to eligible active trekkers with upcoming bookings. Monthly mail goes only to Admin. Mailpit is the sole delivery service."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/MailingRequest"
+      responses:
+        "202":
+          description: "Accepted for background processing."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  batch:
+                    $ref: "#/components/schemas/EmailBatch"
+                required:
+                  - "batch"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/exports":
+    post:
+      tags:
+        - "Exports"
+      summary: "Queue a private booking-history CSV export"
+      operationId: "exports_post_api_exports"
+      security:
+        -
+          sessionCookie: []
+          csrfToken: []
+      "x-roles":
+        - "user"
+      responses:
+        "202":
+          description: "Accepted for background processing."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  id:
+                    type: "string"
+                  status:
+                    type: "string"
+                    enum:
+                      - "Pending"
+                required:
+                  - "id"
+                  - "status"
+        default:
+          $ref: "#/components/responses/Error"
+    get:
+      tags:
+        - "Exports"
+      summary: "List own recent CSV export jobs"
+      operationId: "exports_get_api_exports"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "user"
+      responses:
+        "200":
+          description: "Success."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  exports:
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Export"
+                required:
+                  - "exports"
+        default:
+          $ref: "#/components/responses/Error"
+  "/api/exports/{export_id}/download":
+    get:
+      tags:
+        - "Exports"
+      summary: "Download a ready export owned by the current trekker"
+      operationId: "exports_get_api_exports_export_id_download"
+      security:
+        -
+          sessionCookie: []
+      "x-roles":
+        - "user"
+      parameters:
+        -
+          name: "export_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          description: "CSV file, returned as an attachment."
+          content:
+            "text/csv":
+              schema:
+                type: "string"
+                format: "binary"
+        default:
+          $ref: "#/components/responses/Error"
+components:
+  securitySchemes:
+    sessionCookie:
+      type: "apiKey"
+      in: "cookie"
+      name: "session"
+      description: "Signed Flask session cookie. An anonymous cookie is also needed to retain the CSRF token before login or registration."
+    csrfToken:
+      type: "apiKey"
+      in: "header"
+      name: "X-CSRF-Token"
+      description: "Token from /api/auth/session. Login and logout return a replacement token. Required for every POST, PATCH, PUT, and DELETE request."
+  responses:
+    Error:
+      description: "Validation, authentication, permission, missing-record, conflict, or service-unavailability error."
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: "object"
+      properties:
+        error:
+          type: "string"
+      required:
+        - "error"
+    Message:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+      required:
+        - "message"
+    User:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          minimum: 0
+        name:
+          type: "string"
+        email:
+          type: "string"
+          format: "email"
+        contact:
+          type: "string"
+        role:
+          type: "string"
+          enum:
+            - "admin"
+            - "staff"
+            - "user"
+        status:
+          type: "string"
+          enum:
+            - "Active"
+            - "Inactive"
+            - "Blacklisted"
+      required:
+        - "id"
+        - "name"
+        - "email"
+        - "contact"
+        - "role"
+        - "status"
+    AccountCreate:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+          maxLength: 100
+        email:
+          type: "string"
+          format: "email"
+          maxLength: 254
+        contact:
+          type: "string"
+          maxLength: 25
+          description: "Phone number validated on the server."
+        password:
+          type: "string"
+          format: "password"
+          minLength: 8
+          maxLength: 128
+      required:
+        - "name"
+        - "email"
+        - "contact"
+        - "password"
+    AccountUpdate:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+          maxLength: 100
+        email:
+          type: "string"
+          format: "email"
+          maxLength: 254
+        contact:
+          type: "string"
+          maxLength: 25
+          description: "Phone number validated on the server."
+        password:
+          type: "string"
+          format: "password"
+          maxLength: 128
+          description: "Optional. Empty leaves the current password unchanged; a non-empty new password must contain 8 to 128 characters."
+        status:
+          type: "string"
+          enum:
+            - "Active"
+            - "Inactive"
+            - "Blacklisted"
+    ProfileUpdate:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+          maxLength: 100
+        email:
+          type: "string"
+          format: "email"
+          maxLength: 254
+        contact:
+          type: "string"
+          maxLength: 25
+          description: "Phone number validated on the server."
+        password:
+          type: "string"
+          format: "password"
+          maxLength: 128
+          description: "Optional. Empty leaves the current password unchanged; a non-empty new password must contain 8 to 128 characters."
+        current_password:
+          type: "string"
+          format: "password"
+          maxLength: 128
+          description: "Required when changing email or password."
+      required:
+        - "name"
+        - "email"
+        - "contact"
+    LoginRequest:
+      type: "object"
+      properties:
+        email:
+          type: "string"
+          format: "email"
+        password:
+          type: "string"
+          format: "password"
+          maxLength: 128
+      required:
+        - "email"
+        - "password"
+    Trek:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          minimum: 0
+        name:
+          type: "string"
+        location:
+          type: "string"
+        difficulty:
+          type: "string"
+          enum:
+            - "Easy"
+            - "Moderate"
+            - "Hard"
+        duration:
+          type: "integer"
+          minimum: 0
+        total_slots:
+          type: "integer"
+          minimum: 0
+        staff_id:
+          type: "integer"
+          minimum: 0
+          nullable: true
+        status:
+          type: "string"
+          enum:
+            - "Pending"
+            - "Approved"
+            - "Open"
+            - "Closed"
+            - "Started"
+            - "Completed"
+        start_date:
+          type: "string"
+          format: "date"
+        end_date:
+          type: "string"
+          format: "date"
+        instructions:
+          type: "string"
+        archived:
+          type: "integer"
+          minimum: 0
+        completed_at:
+          type: "string"
+          nullable: true
+          format: "date-time"
+        created_at:
+          type: "string"
+          format: "date-time"
+        staff_name:
+          type: "string"
+          nullable: true
+        participants:
+          type: "integer"
+          minimum: 0
+        slots:
+          type: "integer"
+          minimum: 0
+          description: "Total capacity minus non-cancelled booking count."
+      required:
+        - "id"
+        - "name"
+        - "location"
+        - "difficulty"
+        - "duration"
+        - "total_slots"
+        - "staff_id"
+        - "status"
+        - "start_date"
+        - "end_date"
+        - "instructions"
+        - "archived"
+        - "completed_at"
+        - "created_at"
+        - "staff_name"
+        - "participants"
+        - "slots"
+    TrekCreate:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        location:
+          type: "string"
+        difficulty:
+          type: "string"
+          enum:
+            - "Easy"
+            - "Moderate"
+            - "Hard"
+        total_slots:
+          type: "integer"
+          minimum: 1
+          maximum: 10000
+        staff_id:
+          type: "integer"
+          minimum: 1
+          nullable: true
+          description: "Active staff account, required for Open and Started status."
+        status:
+          type: "string"
+          enum:
+            - "Pending"
+            - "Approved"
+            - "Open"
+            - "Closed"
+          default: "Pending"
+        start_date:
+          type: "string"
+          format: "date"
+        end_date:
+          type: "string"
+          format: "date"
+        instructions:
+          type: "string"
+      required:
+        - "name"
+        - "location"
+        - "difficulty"
+        - "total_slots"
+        - "start_date"
+        - "end_date"
+    TrekUpdate:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        location:
+          type: "string"
+        difficulty:
+          type: "string"
+          enum:
+            - "Easy"
+            - "Moderate"
+            - "Hard"
+        total_slots:
+          type: "integer"
+          minimum: 1
+          maximum: 10000
+        staff_id:
+          type: "integer"
+          minimum: 1
+          nullable: true
+          description: "Active staff account, required for Open and Started status."
+        status:
+          type: "string"
+          enum:
+            - "Pending"
+            - "Approved"
+            - "Open"
+            - "Closed"
+            - "Started"
+            - "Completed"
+        start_date:
+          type: "string"
+          format: "date"
+        end_date:
+          type: "string"
+          format: "date"
+        instructions:
+          type: "string"
+      description: "Admin can edit the listed fields. Assigned staff may send only total_slots and status; permitted transitions are enforced by services."
+    Booking:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          minimum: 0
+        user_id:
+          type: "integer"
+          minimum: 0
+        trek_id:
+          type: "integer"
+          minimum: 0
+        status:
+          type: "string"
+          enum:
+            - "Booked"
+            - "Cancelled"
+            - "Completed"
+        created_at:
+          type: "string"
+          format: "date-time"
+        user_name:
+          type: "string"
+        email:
+          type: "string"
+          format: "email"
+        contact:
+          type: "string"
+        trek_name:
+          type: "string"
+        location:
+          type: "string"
+        start_date:
+          type: "string"
+          format: "date"
+        end_date:
+          type: "string"
+          format: "date"
+        trek_status:
+          type: "string"
+          enum:
+            - "Pending"
+            - "Approved"
+            - "Open"
+            - "Closed"
+            - "Started"
+            - "Completed"
+        archived:
+          type: "integer"
+          minimum: 0
+          enum:
+            - 0
+            - 1
+        instructions:
+          type: "string"
+        completed_at:
+          type: "string"
+          format: "date-time"
+          nullable: true
+      required:
+        - "id"
+        - "user_id"
+        - "trek_id"
+        - "status"
+        - "created_at"
+        - "user_name"
+        - "email"
+        - "contact"
+        - "trek_name"
+        - "location"
+        - "start_date"
+        - "end_date"
+        - "trek_status"
+        - "archived"
+        - "instructions"
+        - "completed_at"
+    Notification:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          minimum: 0
+        user_id:
+          type: "integer"
+          minimum: 0
+        message:
+          type: "string"
+        is_read:
+          type: "integer"
+          minimum: 0
+        created_at:
+          type: "string"
+          format: "date-time"
+      required:
+        - "id"
+        - "user_id"
+        - "message"
+        - "is_read"
+        - "created_at"
+    Export:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+        user_id:
+          type: "integer"
+          minimum: 0
+        status:
+          type: "string"
+          enum:
+            - "Pending"
+            - "Ready"
+            - "Failed"
+        error:
+          type: "string"
+          nullable: true
+        created_at:
+          type: "string"
+          format: "date-time"
+      required:
+        - "id"
+        - "user_id"
+        - "status"
+        - "error"
+        - "created_at"
+    EmailBatch:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+        requested_by:
+          type: "integer"
+          minimum: 0
+          nullable: true
+        kind:
+          type: "string"
+          enum:
+            - "daily"
+            - "monthly"
+        period:
+          type: "string"
+        source:
+          type: "string"
+          enum:
+            - "Manual"
+            - "Scheduled"
+        status:
+          type: "string"
+          enum:
+            - "Pending"
+            - "Running"
+            - "Completed"
+            - "Failed"
+        sent_count:
+          type: "integer"
+          minimum: 0
+        error:
+          type: "string"
+          nullable: true
+        created_at:
+          type: "string"
+          format: "date-time"
+        finished_at:
+          type: "string"
+          nullable: true
+          format: "date-time"
+      required:
+        - "id"
+        - "requested_by"
+        - "kind"
+        - "period"
+        - "source"
+        - "status"
+        - "sent_count"
+        - "error"
+        - "created_at"
+        - "finished_at"
+    MailingRequest:
+      type: "object"
+      properties:
+        kind:
+          type: "string"
+          enum:
+            - "daily"
+            - "monthly"
+        month:
+          type: "string"
+          pattern: "^[0-9]{4}-[0-9]{2}$"
+          example: "2026-10"
+          description: "Monthly jobs only; defaults to the previous month. Future months are rejected."
+      required:
+        - "kind"
+    MonthlyReport:
+      type: "object"
+      properties:
+        month:
+          type: "string"
+        treks_conducted:
+          type: "integer"
+          minimum: 0
+        users_participated:
+          type: "integer"
+          minimum: 0
+        popular_treks:
+          type: "array"
+          items:
+            type: "object"
+            properties:
+              id:
+                type: "integer"
+                minimum: 1
+              name:
+                type: "string"
+              bookings:
+                type: "integer"
+                minimum: 0
+            required:
+              - "id"
+              - "name"
+              - "bookings"
+        html:
+          type: "string"
+          description: "HTML report sent to Admin."
+      required:
+        - "month"
+        - "treks_conducted"
+        - "users_participated"
+        - "popular_treks"
+        - "html"
